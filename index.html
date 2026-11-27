@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="행사 아이디어를 발표자료, 포스터, 제안서, 웹페이지, 예산표로 발전시키는 실습 에이전트 팀">
+<title>AI Creative Agent Team</title>
+<style>
+:root{color-scheme:light;font-family:"Malgun Gothic",system-ui,sans-serif;background:#f1f5f3;color:#172d23}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 2.5rem,66rem);margin:auto;padding:clamp(2rem,7vw,5.5rem) 0}
+header{border-top:4px solid #2c7457;padding-top:1.2rem;margin-bottom:2rem}
+h1{font:750 clamp(2.4rem,7vw,4.8rem)/1.05 system-ui,sans-serif;letter-spacing:-.06em;margin:.4em 0 .25em}
+p{line-height:1.7}header p{max-width:42rem;color:#3c574a}
+section{background:#fff;border:1px solid #ccd9d0;border-radius:1rem;overflow:hidden}
+section h2{font-size:1rem;margin:0;padding:1rem 1.25rem;border-bottom:1px solid #ccd9d0}
+#status{padding:1.25rem;margin:0;color:#40564a}iframe{display:block;width:100%;height:clamp(31rem,72vh,46rem);border:0}
+</style>
+<main>
+<header>
+<h1>AI Creative<br>Agent Team</h1>
+<p>행사 아이디어를 발표자료, 포스터, 제안서, 웹페이지, 예산표로 발전시키는 실습용 에이전트 팀입니다.</p>
+</header>
+<section aria-labelledby="chat-title">
+<h2 id="chat-title">팀과 대화하기</h2>
+<p id="status" role="status">대화창을 열 수 없다면 <a href="https://copilotstudio.microsoft.com/environments/4950c877-33c2-e096-ac60-f5b5afd14db4/bots/cr765_aicreativeagentteam_crwkgV/canvas?__version__=2&amp;enableFileAttachment=false&amp;cliAgent=true">Copilot 데모에서 대화하기</a></p>
+<div id="chat"><iframe id="demo-chat" title="AI Creative Agent Team 대화창" src="https://copilotstudio.microsoft.com/environments/4950c877-33c2-e096-ac60-f5b5afd14db4/bots/cr765_aicreativeagentteam_crwkgV/canvas?__version__=2&amp;enableFileAttachment=false&amp;cliAgent=true"></iframe></div>
+</section>
+</main>
+<script>
+const status = document.querySelector('#status');
+async function mountChat() {
+  if (!['https:', 'http:'].includes(location.protocol)) return;
+  try {
+    const response = await fetch('./chat.html', { cache: 'no-store' });
+    if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'AI Creative Agent Team 대화창';
+    frame.src = './chat.html';
+    document.querySelector('#chat').replaceChildren(frame);
+    status.hidden = true;
+  } catch {
+    status.firstChild.textContent = '내장 대화창을 불러오지 못했습니다. ';
+  }
+}
+mountChat();
+</script>
+</html>
+
